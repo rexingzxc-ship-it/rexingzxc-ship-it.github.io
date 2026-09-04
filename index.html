@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rex Liau Yang Kuang — Portfolio</title>
+<meta name="description" content="Portfolio of Rex Liau Yang Kuang — BSc Computer Science, University of London. Machine learning, software engineering, and creative coding projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="#top" class="logo">RLYK</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <p class="hero-eyebrow">Hi, I'm</p>
+      <h1 class="hero-name">Rex Liau Yang Kuang</h1>
+      <p class="hero-role">BSc Computer Science, University of London</p>
+      <p class="hero-tagline">
+        I build machine learning systems and software that turn messy real-world data
+        into things people can actually use — from a hybrid deep-learning course
+        recommender to creatures that evolve to climb mountains.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/rexingzxc-ship-it" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:Rexing@outlook.sg" class="btn btn-ghost">Email Me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title"><span class="section-num">01</span> About</h2>
+      <div class="about-grid">
+        <p class="about-text">
+          I'm a Computer Science student who likes projects with a real evaluation
+          behind them — not just "it runs," but "here's the metric, here's the
+          baseline, here's why it's better." That's shown up as a hybrid
+          recommender system benchmarked against three baselines with statistical
+          significance testing, a genetic algorithm compared across population
+          sizes and encoding schemes, and an NLP model measured head-to-head
+          against classical machine learning on the same data split.
+        </p>
+        <p class="about-text">
+          Outside of ML, I've written C++ audio software with JUCE, built small
+          CLI data tools, and played with creative coding in p5.js. I like
+          picking the right level of the stack for the problem — sometimes
+          that's a Jupyter notebook, sometimes it's a Flask API, sometimes it's
+          raw C++.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <h2 class="section-title"><span class="section-num">02</span> Projects</h2>
+
+      <!-- Project 1: MOOC Recommender -->
+      <article class="project featured">
+        <div class="project-media">
+          <img src="assets/mooc/architecture.png" alt="Hybrid recommender model architecture diagram" loading="lazy">
+        </div>
+        <div class="project-body">
+          <p class="project-kicker">Featured · Final Year Project</p>
+          <h3>Hybrid Deep Learning Recommender for MOOCs</h3>
+          <p>
+            A course recommendation engine trained on the <strong>MOOCCube</strong>
+            dataset (~200,000 learners, ~700 courses). Built a hierarchy of models —
+            popularity, item-based collaborative filtering, and truncated-SVD
+            baselines — then a proposed hybrid deep model that fuses collaborative,
+            content (Sentence-Transformer) and sequential (Transformer/GRU) signals.
+            Every model is evaluated under one chronological leave-last-out protocol
+            with cold-start analysis, an ablation study, and significance testing.
+            Served live through a Flask web app and JSON REST API.
+          </p>
+          <p class="project-highlight">
+            Hybrid model wins at every cutoff — Recall@10 0.454 vs. 0.426 for the
+            strongest baseline (p &lt; 0.001 across 95,415 learners), with the
+            largest gains on cold-start, long-tail courses.
+          </p>
+          <ul class="tag-list">
+            <li>Python</li><li>PyTorch</li><li>Sentence-Transformers</li>
+            <li>scikit-learn</li><li>Flask</li><li>REST API</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/rexingzxc-ship-it/CM3070_Final" target="_blank" rel="noopener">GitHub Repo →</a>
+          </div>
+          <div class="project-gallery">
+            <img src="assets/mooc/eda.png" alt="Exploratory data analysis charts for MOOCCube dataset" loading="lazy">
+            <img src="assets/mooc/allmodels.png" alt="Comparison of all models at k=10" loading="lazy">
+            <img src="assets/mooc/ablation.png" alt="Ablation study results" loading="lazy">
+            <img src="assets/mooc/coldstart.png" alt="Cold-start performance analysis" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: Genetic Algorithm -->
+      <article class="project featured reverse">
+        <div class="project-body">
+          <p class="project-kicker">Featured · AI Coursework</p>
+          <h3>Mountain-Climbing Genetic Algorithm</h3>
+          <p>
+            A genetic algorithm that evolves physical creatures — genome-encoded
+            bodies, limbs, and motor patterns — to climb a procedurally generated
+            mountain inside a <strong>PyBullet</strong> physics simulation. Ran
+            controlled experiments across population size, gene count, mutation
+            rate, and encoding scheme (evolving structure vs. motors vs. both) to
+            see what actually drives climbing performance.
+          </p>
+          <ul class="tag-list">
+            <li>Python</li><li>PyBullet</li><li>NumPy</li><li>Procedural Generation</li>
+          </ul>
+          <div class="project-gallery">
+            <img src="assets/ga/height_evolution.png" alt="Height evolution across generations" loading="lazy">
+            <img src="assets/ga/population_comparison.png" alt="Population size comparison chart" loading="lazy">
+            <img src="assets/ga/encoding_comparison.png" alt="Encoding scheme comparison chart" loading="lazy">
+          </div>
+        </div>
+        <div class="project-media">
+          <img src="assets/ga/fitness_evolution.png" alt="Fitness evolution over generations graph" loading="lazy">
+        </div>
+      </article>
+
+      <!-- Project 3: NLP -->
+      <article class="project">
+        <div class="project-body">
+          <p class="project-kicker">NLP Coursework</p>
+          <h3>IMDb Sentiment Analysis — Statistical vs. Deep Learning</h3>
+          <p>
+            Head-to-head comparison of three approaches to sentiment classification
+            on the 50,000-review IMDb dataset, all trained and tested on the same
+            split for a fair fight: TF-IDF + Naive Bayes, TF-IDF + Logistic
+            Regression, and a word-embedding + LSTM neural network.
+          </p>
+          <ul class="tag-list">
+            <li>Python</li><li>scikit-learn</li><li>Keras / TensorFlow</li><li>pandas</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 4: OtoDecks -->
+      <article class="project">
+        <div class="project-body">
+          <p class="project-kicker">Desktop Application</p>
+          <h3>OtoDecks — DJ Deck Application</h3>
+          <p>
+            A dual-deck DJ application built in C++ with the JUCE framework:
+            waveform display, playlist management, and a custom audio engine
+            driving two independent decks with real-time playback controls.
+          </p>
+          <ul class="tag-list">
+            <li>C++</li><li>JUCE</li><li>Audio DSP</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 5: Weather Analyzer -->
+      <article class="project">
+        <div class="project-body">
+          <p class="project-kicker">CLI Tool</p>
+          <h3>Weather Analyzer</h3>
+          <p>
+            A C++17 command-line toolkit that renders candlestick-style
+            temperature charts and predicts future temperatures with a moving
+            average model, applied to EU weather data from 1980–2019.
+          </p>
+          <ul class="tag-list">
+            <li>C++17</li><li>OOP Design</li><li>Data Visualization</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 6: Pixel Processing -->
+      <article class="project">
+        <div class="project-media">
+          <img src="assets/pixel/home.png" alt="Pixel processing interactive sketch screenshot" loading="lazy">
+        </div>
+        <div class="project-body">
+          <p class="project-kicker">Creative Coding</p>
+          <h3>Pixel Processing</h3>
+          <p>
+            An interactive browser sketch built with p5.js and ml5.js exploring
+            real-time pixel manipulation and tracking in the browser.
+          </p>
+          <ul class="tag-list">
+            <li>JavaScript</li><li>p5.js</li><li>ml5.js</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 7: Desktop OCR/Automation Toolkit -->
+      <article class="project">
+        <div class="project-body">
+          <p class="project-kicker">Side Project</p>
+          <h3>Desktop OCR &amp; Automation Toolkit</h3>
+          <p>
+            A suite of Windows desktop apps (PyQt5 and Tkinter) built around a
+            shared vision-and-OCR engine: computer-vision template matching
+            detects on-screen events in real time, and a multi-engine OCR
+            pipeline — Windows OCR plus Tesseract, voted across a dozen
+            channel/scale variants — reads and interprets text and numeric
+            fields from a live application window. Built out with DPI-aware
+            screen capture, low-level Win32 keyboard/mouse input, Discord
+            webhook alerting, and a regression corpus of real captures used
+            to validate every change to the reading pipeline.
+          </p>
+          <ul class="tag-list">
+            <li>Python</li><li>PyQt5</li><li>Tkinter</li><li>Tesseract OCR</li>
+            <li>Computer Vision</li><li>Win32 API</li><li>PyInstaller</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Mini projects -->
+      <div class="mini-projects">
+        <div class="mini-project">
+          <h4>Symmetric Cipher Tool</h4>
+          <p>A Vigenère-style modular-arithmetic encryption/decryption tool written in Python for a computer security course.</p>
+          <ul class="tag-list"><li>Python</li></ul>
+        </div>
+        <div class="mini-project">
+          <h4>DAVS — Data Visualization Dashboard</h4>
+          <p>A QlikView analytical dashboard built for a diploma-level data visualization project, with an accompanying design-rationale report.</p>
+          <ul class="tag-list"><li>QlikView</li><li>Data Analysis</li></ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title"><span class="section-num">03</span> Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="tag-list"><li>Python</li><li>C++</li><li>JavaScript</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning</h3>
+          <ul class="tag-list"><li>PyTorch</li><li>scikit-learn</li><li>Keras / TensorFlow</li><li>Sentence-Transformers</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Web &amp; APIs</h3>
+          <ul class="tag-list"><li>Flask</li><li>REST APIs</li><li>HTML / CSS</li><li>p5.js</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; Other</h3>
+          <ul class="tag-list"><li>PyBullet</li><li>JUCE</li><li>Git</li><li>Jupyter / Colab</li><li>QlikView</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="container contact-inner">
+      <h2 class="section-title"><span class="section-num">04</span> Get in Touch</h2>
+      <p class="contact-text">Have a project in mind or just want to chat? I'd love to hear from you.</p>
+      <div class="hero-actions">
+        <a href="mailto:Rexing@outlook.sg" class="btn btn-primary">Rexing@outlook.sg</a>
+        <a href="https://github.com/rexingzxc-ship-it" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Rex Liau Yang Kuang. Built with plain HTML, CSS &amp; JS.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
