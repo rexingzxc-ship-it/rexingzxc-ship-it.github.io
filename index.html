@@ -20,6 +20,8 @@
     </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -34,13 +36,24 @@
       <p class="hero-eyebrow">Hi, I'm</p>
       <h1 class="hero-name">Rex Liau Yang Kuang</h1>
       <p class="hero-role">BSc Computer Science, University of London</p>
+      <ul class="hero-capabilities">
+        <li>Machine Learning &amp; Data Pipelines</li>
+        <li>Computer Vision &amp; OCR</li>
+        <li>Full-Stack Web Apps</li>
+        <li>C++ &amp; Desktop Software</li>
+      </ul>
       <p class="hero-tagline">
         I build machine learning systems and software that turn messy real-world data
         into things people can actually use — from a hybrid deep-learning course
         recommender to creatures that evolve to climb mountains.
       </p>
+      <p class="hero-availability">
+        <span class="availability-dot"></span>
+        Open to software engineering and data-focused opportunities
+      </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="assets/Resume_RexLiau.pdf" class="btn btn-ghost" download>Download Resume</a>
         <a href="https://github.com/rexingzxc-ship-it" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:Rexing@outlook.sg" class="btn btn-ghost">Email Me</a>
       </div>
@@ -71,9 +84,77 @@
     </div>
   </section>
 
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <h2 class="section-title"><span class="section-num">02</span> Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-dates">Oct 2025 – Current</span>
+          <div class="timeline-body">
+            <h3>Part Time — Rayee Pte Ltd <span class="timeline-sub">(Micron Semiconductor Asia), Woodlands</span></h3>
+            <ul class="timeline-list">
+              <li>Performed routine maintenance, calibration, and troubleshooting of semiconductor fabrication equipment at Micron F10N, helping minimize unplanned downtime.</li>
+              <li>Monitored equipment performance and logged operational data to support process consistency and quality control.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dates">Sep 2021 – Mar 2022</span>
+          <div class="timeline-body">
+            <h3>Intern — FirstCom Solutions Pte Ltd <span class="timeline-sub">Singapore</span></h3>
+            <ul class="timeline-list">
+              <li>Validated and cleaned 5+ e-commerce catalogs (~10,000 SKUs), reducing listing errors by 30%.</li>
+              <li>Automated Excel-based reporting workflows, cutting manual aggregation time by 40%.</li>
+              <li>Conducted QA/UAT testing (mobile rendering, broken links, image quality), achieving a 100% error resolution rate pre-launch.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dates">Sep 2018 – Dec 2018</span>
+          <div class="timeline-body">
+            <h3>Intern — Fssocom <span class="timeline-sub">Singapore</span></h3>
+            <ul class="timeline-list">
+              <li>Repaired and tested 50+ laptops and components, improving device turnaround time by 20%.</li>
+              <li>Assisted with hardware sales and customer consultations, boosting weekly revenue by an estimated 10%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="container">
+      <h2 class="section-title"><span class="section-num">03</span> Education</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-dates">Expected 2026</span>
+          <div class="timeline-body">
+            <h3>BSc Computer Science</h3>
+            <p class="timeline-institution">Goldsmiths, University of London (via SIM)</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dates">April 2022</span>
+          <div class="timeline-body">
+            <h3>Diploma in Financial Business Informatics</h3>
+            <p class="timeline-institution">Temasek Polytechnic</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dates">April 2019</span>
+          <div class="timeline-body">
+            <h3>Higher National Certificate in IT</h3>
+            <p class="timeline-institution">Institute of Technical Education</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-alt" id="projects">
     <div class="container">
-      <h2 class="section-title"><span class="section-num">02</span> Projects</h2>
+      <h2 class="section-title"><span class="section-num">04</span> Projects</h2>
 
       <!-- Project 1: MOOC Recommender -->
       <article class="project featured">
@@ -81,23 +162,84 @@
           <img src="assets/mooc/architecture.png" alt="Hybrid recommender model architecture diagram" loading="lazy">
         </div>
         <div class="project-body">
-          <p class="project-kicker">Featured · Final Year Project</p>
+          <div class="project-meta">
+            <p class="project-kicker">Featured · Final Year Project</p>
+            <span class="project-duration">Apr – Aug 2026 · ~4 months</span>
+          </div>
           <h3>Hybrid Deep Learning Recommender for MOOCs</h3>
-          <p>
+          <p class="case-lede">
             A course recommendation engine trained on the <strong>MOOCCube</strong>
-            dataset (~200,000 learners, ~700 courses). Built a hierarchy of models —
-            popularity, item-based collaborative filtering, and truncated-SVD
-            baselines — then a proposed hybrid deep model that fuses collaborative,
-            content (Sentence-Transformer) and sequential (Transformer/GRU) signals.
-            Every model is evaluated under one chronological leave-last-out protocol
-            with cold-start analysis, an ablation study, and significance testing.
-            Served live through a Flask web app and JSON REST API.
+            dataset (~200,000 learners, ~700 courses), built end-to-end from honest
+            baselines through to a deployed hybrid deep model.
           </p>
+
           <p class="project-highlight">
-            Hybrid model wins at every cutoff — Recall@10 0.454 vs. 0.426 for the
+            <span class="highlight-label">Key takeaway</span>
+            The hybrid wins at every cutoff — Recall@10 0.454 vs. 0.426 for the
             strongest baseline (p &lt; 0.001 across 95,415 learners), with the
-            largest gains on cold-start, long-tail courses.
+            largest gains on cold-start, long-tail courses. Proof the extra
+            architectural complexity earns its keep, not an assumption that more
+            signals just means better.
           </p>
+
+          <button class="case-toggle" aria-expanded="false" aria-controls="case-mooc">
+            <span class="case-toggle-text">View full case study</span>
+            <span class="case-toggle-icon">▾</span>
+          </button>
+          <div class="case-collapse" id="case-mooc">
+            <div class="case-study">
+              <div class="case-block">
+                <h4>The problem</h4>
+                <p>
+                  MOOCs have thousands of courses and no shortage of learners who drop
+                  off after browsing a handful of them. A useful recommender has to
+                  work both for a learner with a rich history and one with almost none
+                  (cold start), and it has to prove it's actually better than the
+                  obvious baselines — not just plausible.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>My approach</h4>
+                <p>
+                  Built a hierarchy of models — popularity, item-based collaborative
+                  filtering, and truncated-SVD matrix factorisation — as honest
+                  baselines, then a hybrid deep model that fuses collaborative
+                  signals, course content (Sentence-Transformer embeddings), and a
+                  learner's enrolment sequence (Transformer/GRU). Every model, baseline
+                  or hybrid, is evaluated under the same chronological leave-last-out
+                  protocol, with a dedicated cold-start slice and an ablation study to
+                  show which signal is actually doing the work. Shipped behind a Flask
+                  web app and JSON REST API.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Challenges</h4>
+                <p>
+                  Proving the hybrid actually helped, rather than just being more
+                  complicated, meant running paired significance tests (t-test and
+                  Wilcoxon) across 95,415 learners instead of trusting one aggregate
+                  score. Cold-start learners also break collaborative filtering by
+                  design, so content and sequential signals had to carry more weight
+                  exactly where CF has the least to work with — which the ablation
+                  study had to isolate and confirm.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Limitations &amp; what I'd improve</h4>
+                <p>
+                  The Flask app is a demo, not a load-tested service — the hybrid
+                  model's Transformer/GRU component adds inference latency I never
+                  benchmarked. Course embeddings are also static, so a course added
+                  after training has no content signal until the model is
+                  retrained. Given more time, I'd load-test the API, add
+                  incremental retraining for new courses, and validate the offline
+                  metrics against real user behaviour rather than only the
+                  leave-last-out protocol.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <ul class="tag-list">
             <li>Python</li><li>PyTorch</li><li>Sentence-Transformers</li>
             <li>scikit-learn</li><li>Flask</li><li>REST API</li>
@@ -117,16 +259,82 @@
       <!-- Project 2: Genetic Algorithm -->
       <article class="project featured reverse">
         <div class="project-body">
-          <p class="project-kicker">Featured · AI Coursework</p>
+          <div class="project-meta">
+            <p class="project-kicker">Featured · AI Coursework</p>
+            <span class="project-duration">One module · ~4–6 weeks</span>
+          </div>
           <h3>Mountain-Climbing Genetic Algorithm</h3>
-          <p>
-            A genetic algorithm that evolves physical creatures — genome-encoded
+          <p class="case-lede">
+            A genetic algorithm that evolves physically simulated creatures —
             bodies, limbs, and motor patterns — to climb a procedurally generated
-            mountain inside a <strong>PyBullet</strong> physics simulation. Ran
-            controlled experiments across population size, gene count, mutation
-            rate, and encoding scheme (evolving structure vs. motors vs. both) to
-            see what actually drives climbing performance.
+            mountain, with no hand-designed control at all.
           </p>
+
+          <p class="project-highlight">
+            <span class="highlight-label">Key takeaway</span>
+            Structure and motor parameters don't contribute equally — the encoding
+            experiments showed which one actually dominates climbing performance,
+            the kind of result that only shows up when you test the assumption
+            instead of running the default setup once.
+          </p>
+
+          <button class="case-toggle" aria-expanded="false" aria-controls="case-ga">
+            <span class="case-toggle-text">View full case study</span>
+            <span class="case-toggle-icon">▾</span>
+          </button>
+          <div class="case-collapse" id="case-ga">
+            <div class="case-study">
+              <div class="case-block">
+                <h4>The problem</h4>
+                <p>
+                  Getting a simulated body to climb requires coordinated limb
+                  movement discovered from scratch — there's no gradient to follow,
+                  just a fitness score at the end of a run. It's unclear up front
+                  whether population size, mutation rate, or how the genome is
+                  encoded actually matters, or whether any reasonable setup converges
+                  to the same place.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>My approach</h4>
+                <p>
+                  Creatures are genome-encoded (body plan, limb structure, motor
+                  parameters) and evaluated inside a <strong>PyBullet</strong>
+                  physics simulation against a mountain generated with Perlin noise,
+                  so every run faces a comparable but non-trivial surface. Fitness
+                  rewards both peak height reached and time spent stable near that
+                  height, to avoid rewarding a lucky bounce. Ran controlled
+                  experiments sweeping population size, gene count, mutation rate,
+                  and three encoding schemes (structure only, motors only, or both).
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Challenges</h4>
+                <p>
+                  Sparse, delayed reward is the core difficulty — a creature only
+                  finds out if a body plan works after a full simulated climb, so bad
+                  structural mutations are expensive to discover. Isolating which
+                  knob actually drove performance meant holding every other variable
+                  fixed across dozens of multi-hour simulation runs, with a
+                  consistent mountain generator so results were comparable rather
+                  than each run facing different terrain.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Limitations &amp; what I'd improve</h4>
+                <p>
+                  Each configuration was only run once, so the results show what
+                  happened, not how much was random seed variance — a proper study
+                  would run every configuration across multiple seeds. The terrain
+                  is also one procedurally generated family; I don't know if the
+                  same conclusions hold on a genuinely different landscape. With
+                  more compute and time, I'd add multi-seed runs for statistical
+                  confidence and test transfer to other terrain types.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <ul class="tag-list">
             <li>Python</li><li>PyBullet</li><li>NumPy</li><li>Procedural Generation</li>
           </ul>
@@ -144,14 +352,77 @@
       <!-- Project 3: NLP -->
       <article class="project">
         <div class="project-body">
-          <p class="project-kicker">NLP Coursework</p>
+          <div class="project-meta">
+            <p class="project-kicker">NLP Coursework</p>
+            <span class="project-duration">~2–3 weeks</span>
+          </div>
           <h3>IMDb Sentiment Analysis — Statistical vs. Deep Learning</h3>
-          <p>
-            Head-to-head comparison of three approaches to sentiment classification
-            on the 50,000-review IMDb dataset, all trained and tested on the same
-            split for a fair fight: TF-IDF + Naive Bayes, TF-IDF + Logistic
-            Regression, and a word-embedding + LSTM neural network.
+          <p class="case-lede">
+            A controlled comparison of classical ML and deep learning for sentiment
+            classification, on identical data, to answer a practical question: is
+            the extra complexity worth it?
           </p>
+
+          <p class="project-highlight">
+            <span class="highlight-label">Key takeaway</span>
+            Quantified exactly where the extra LSTM complexity did and didn't pay
+            off — a transferable judgment call for picking the right tool for a
+            task rather than defaulting to the most complex one.
+          </p>
+
+          <button class="case-toggle" aria-expanded="false" aria-controls="case-imdb">
+            <span class="case-toggle-text">View full case study</span>
+            <span class="case-toggle-icon">▾</span>
+          </button>
+          <div class="case-collapse" id="case-imdb">
+            <div class="case-study">
+              <div class="case-block">
+                <h4>The problem</h4>
+                <p>
+                  It's easy to assume a neural network will beat a simpler statistical
+                  model, but that's not something to take on faith — especially on a
+                  coursework timeline. The real question was whether an LSTM's added
+                  complexity earns a meaningful accuracy gain over TF-IDF-based models
+                  on the same sentiment task.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>My approach</h4>
+                <p>
+                  Trained and evaluated three pipelines on the same 50,000-review
+                  IMDb split: TF-IDF + Naive Bayes and TF-IDF + Logistic Regression as
+                  fast, interpretable baselines, and a word-embedding + LSTM model as
+                  the deep learning contender. Preprocessing, the train/test split,
+                  and evaluation metrics were kept identical across all three so the
+                  model was the only variable.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Challenges</h4>
+                <p>
+                  Keeping the comparison genuinely fair was the main constraint — it
+                  would have been easy to tune the LSTM more than the baselines and
+                  call that a win. Review text is also noisy (HTML fragments,
+                  inconsistent length, sarcasm), which affects a bag-of-words model
+                  differently than a sequence model, so preprocessing had to be good
+                  enough not to bias either approach.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Limitations &amp; what I'd improve</h4>
+                <p>
+                  The LSTM wasn't hyperparameter-tuned to the degree the baselines'
+                  simplicity makes trivial, so a fairer deep-learning comparison
+                  would include a proper tuning sweep, and ideally a transformer
+                  baseline (e.g. a fine-tuned BERT), which this comparison doesn't
+                  cover. I'd also want to test generalisation on a second,
+                  out-of-domain review dataset rather than just a held-out split of
+                  the same one.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <ul class="tag-list">
             <li>Python</li><li>scikit-learn</li><li>Keras / TensorFlow</li><li>pandas</li>
           </ul>
@@ -161,12 +432,21 @@
       <!-- Project 4: OtoDecks -->
       <article class="project">
         <div class="project-body">
-          <p class="project-kicker">Desktop Application</p>
+          <div class="project-meta">
+            <p class="project-kicker">Desktop Application</p>
+            <span class="project-duration">One module · ~6 weeks</span>
+          </div>
           <h3>OtoDecks — DJ Deck Application</h3>
           <p>
             A dual-deck DJ application built in C++ with the JUCE framework:
             waveform display, playlist management, and a custom audio engine
             driving two independent decks with real-time playback controls.
+          </p>
+          <p class="project-highlight">
+            <span class="highlight-label">Key takeaway</span>
+            First real experience with manual memory management and a
+            component-based GUI architecture — the kind of resource and lifecycle
+            discipline a garbage-collected language never forces on you.
           </p>
           <ul class="tag-list">
             <li>C++</li><li>JUCE</li><li>Audio DSP</li>
@@ -174,56 +454,85 @@
         </div>
       </article>
 
-      <!-- Project 5: Weather Analyzer -->
+      <!-- Project 5: Desktop OCR/Automation Toolkit -->
       <article class="project">
         <div class="project-body">
-          <p class="project-kicker">CLI Tool</p>
-          <h3>Weather Analyzer</h3>
-          <p>
-            A C++17 command-line toolkit that renders candlestick-style
-            temperature charts and predicts future temperatures with a moving
-            average model, applied to EU weather data from 1980–2019.
-          </p>
-          <ul class="tag-list">
-            <li>C++17</li><li>OOP Design</li><li>Data Visualization</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Project 6: Pixel Processing -->
-      <article class="project">
-        <div class="project-media">
-          <img src="assets/pixel/home.png" alt="Pixel processing interactive sketch screenshot" loading="lazy">
-        </div>
-        <div class="project-body">
-          <p class="project-kicker">Creative Coding</p>
-          <h3>Pixel Processing</h3>
-          <p>
-            An interactive browser sketch built with p5.js and ml5.js exploring
-            real-time pixel manipulation and tracking in the browser.
-          </p>
-          <ul class="tag-list">
-            <li>JavaScript</li><li>p5.js</li><li>ml5.js</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Project 7: Desktop OCR/Automation Toolkit -->
-      <article class="project">
-        <div class="project-body">
-          <p class="project-kicker">Side Project</p>
+          <div class="project-meta">
+            <p class="project-kicker">Side Project</p>
+            <span class="project-duration">Ongoing · started mid-2026</span>
+          </div>
           <h3>Desktop OCR &amp; Automation Toolkit</h3>
-          <p>
-            A suite of Windows desktop apps (PyQt5 and Tkinter) built around a
-            shared vision-and-OCR engine: computer-vision template matching
-            detects on-screen events in real time, and a multi-engine OCR
-            pipeline — Windows OCR plus Tesseract, voted across a dozen
-            channel/scale variants — reads and interprets text and numeric
-            fields from a live application window. Built out with DPI-aware
-            screen capture, low-level Win32 keyboard/mouse input, Discord
-            webhook alerting, and a regression corpus of real captures used
-            to validate every change to the reading pipeline.
+          <p class="case-lede">
+            A suite of Windows desktop apps built around a shared computer-vision
+            and OCR engine, grown as an ongoing side project rather than a one-off
+            build.
           </p>
+
+          <p class="project-highlight">
+            <span class="highlight-label">Key takeaway</span>
+            Treated "refuse rather than guess wrong" as a first-class design
+            constraint, and validated every fix against a fixed regression corpus
+            instead of assuming a change helped — a measurement-driven habit that
+            generalises well beyond this one project.
+          </p>
+
+          <button class="case-toggle" aria-expanded="false" aria-controls="case-ocr">
+            <span class="case-toggle-text">View full case study</span>
+            <span class="case-toggle-icon">▾</span>
+          </button>
+          <div class="case-collapse" id="case-ocr">
+            <div class="case-study">
+              <div class="case-block">
+                <h4>The problem</h4>
+                <p>
+                  Reading text and numbers reliably out of a live application window
+                  in real time is harder than it sounds — small stylised fonts,
+                  colour-coded digits, and glyphs that look identical to a generic
+                  OCR engine (5 vs. S, 0 vs. O) all break a naive single-pass OCR
+                  call.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>My approach</h4>
+                <p>
+                  Built a multi-engine OCR pipeline — Windows OCR plus Tesseract —
+                  run across a dozen (channel, scale) variants and combined by a
+                  voting scheme, with computer-vision template matching handling
+                  real-time event detection separately. Every change to the reading
+                  pipeline is validated against a regression corpus of real captures
+                  rather than eyeballed, with a dedicated view showing exactly what
+                  each variant read and why the merge picked what it did.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Challenges</h4>
+                <p>
+                  The recurring failure mode was a confident wrong answer — one
+                  colour channel reading a digit perfectly and another reading it as
+                  a completely different, equally confident digit. That meant
+                  building explicit rules for when a reading should be trusted, when
+                  conflicting readings are a warning sign, and when the honest answer
+                  is to refuse rather than guess. Low-level Windows quirks (DPI
+                  scaling, focus-dependent input) added a second layer of failure
+                  modes that had nothing to do with OCR at all.
+                </p>
+              </div>
+              <div class="case-block">
+                <h4>Limitations &amp; what I'd improve</h4>
+                <p>
+                  Tesseract is an optional dependency the app doesn't bundle, so
+                  stat-reading quietly degrades on a machine that doesn't have it
+                  installed rather than failing loudly. Voting across OCR variants
+                  also has a ceiling — a small number of captures have every
+                  variant read the wrong character, which no amount of voting
+                  fixes. Next step would be bundling a lightweight fallback OCR and
+                  exploring cross-engine, character-level voting for the cases a
+                  single-engine vote can't resolve.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <ul class="tag-list">
             <li>Python</li><li>PyQt5</li><li>Tkinter</li><li>Tesseract OCR</li>
             <li>Computer Vision</li><li>Win32 API</li><li>PyInstaller</li>
@@ -231,26 +540,18 @@
         </div>
       </article>
 
-      <!-- Mini projects -->
-      <div class="mini-projects">
-        <div class="mini-project">
-          <h4>Symmetric Cipher Tool</h4>
-          <p>A Vigenère-style modular-arithmetic encryption/decryption tool written in Python for a computer security course.</p>
-          <ul class="tag-list"><li>Python</li></ul>
-        </div>
-        <div class="mini-project">
-          <h4>DAVS — Data Visualization Dashboard</h4>
-          <p>A QlikView analytical dashboard built for a diploma-level data visualization project, with an accompanying design-rationale report.</p>
-          <ul class="tag-list"><li>QlikView</li><li>Data Analysis</li></ul>
-        </div>
-      </div>
+      <p class="projects-footnote">
+        More experiments and coursework — including a Weather Analyzer CLI, a
+        p5.js creative-coding sketch, and other smaller projects — live on my
+        <a href="https://github.com/rexingzxc-ship-it" target="_blank" rel="noopener">GitHub</a>.
+      </p>
 
     </div>
   </section>
 
   <section class="section" id="skills">
     <div class="container">
-      <h2 class="section-title"><span class="section-num">03</span> Skills</h2>
+      <h2 class="section-title"><span class="section-num">05</span> Skills</h2>
       <div class="skills-grid">
         <div class="skill-group">
           <h3>Languages</h3>
@@ -274,7 +575,7 @@
 
   <section class="section section-alt" id="contact">
     <div class="container contact-inner">
-      <h2 class="section-title"><span class="section-num">04</span> Get in Touch</h2>
+      <h2 class="section-title"><span class="section-num">06</span> Get in Touch</h2>
       <p class="contact-text">Have a project in mind or just want to chat? I'd love to hear from you.</p>
       <div class="hero-actions">
         <a href="mailto:Rexing@outlook.sg" class="btn btn-primary">Rexing@outlook.sg</a>
