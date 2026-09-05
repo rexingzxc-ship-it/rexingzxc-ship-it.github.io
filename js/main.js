@@ -17,7 +17,7 @@ navLinks.querySelectorAll('a').forEach(link => {
 });
 
 // Reveal on scroll
-const revealTargets = document.querySelectorAll('.project, .timeline-item, .skill-group');
+const revealTargets = document.querySelectorAll('.project, .timeline-item, .mini-project, .skill-group');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
