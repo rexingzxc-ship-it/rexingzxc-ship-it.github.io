@@ -467,15 +467,19 @@
           </div>
           <h3>OtoDecks — DJ Deck Application</h3>
           <p>
-            A dual-deck DJ application built in C++ with the JUCE framework:
-            waveform display, playlist management, and a custom audio engine
-            driving two independent decks with real-time playback controls.
+            A two-deck DJ mixer built in C++ with the JUCE framework. Each deck
+            is its own audio chain — transport, speed resampling, a bipolar
+            low-/high-pass filter and a three-band EQ — mixed together, with a
+            waveform display and a searchable playlist that remembers your last
+            session.
           </p>
           <p class="project-highlight">
             <span class="highlight-label">Key takeaway</span>
-            First real experience with manual memory management and a
-            component-based GUI architecture — the kind of resource and lifecycle
-            discipline a garbage-collected language never forces on you.
+            Each deck owns a chain of small, single-purpose audio sources, so
+            adding an effect means adding one more link rather than touching the
+            playback code. The same design is easy to see in the audio path:
+            transport &rarr; resampler &rarr; filter &rarr; low, mid and high EQ
+            bands.
           </p>
           <ul class="tag-list">
             <li>C++</li><li>JUCE</li><li>Audio DSP</li>
