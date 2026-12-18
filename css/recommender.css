@@ -403,3 +403,6 @@ a.rec-link { text-decoration: none; }
   .rec-nav-links { gap: 14px; }
   .rec-nav-links a { font-size: 0.82rem; }
 }
+
+/* keep scrolled-to results clear of the sticky header */
+.rec-result { scroll-margin-top: 88px; }

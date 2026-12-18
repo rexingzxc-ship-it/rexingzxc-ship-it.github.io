@@ -74,6 +74,7 @@
     e.preventDefault();
     const v = input.value.trim();
     if (v) run(() => RecCore.learner(v), v);
+    else { token++; out.innerHTML = '<div class="rec-empty">Enter a learner ID such as <code>U_10000168</code>, or press <em>Random learner</em>.</div>'; }
   });
 
   // first demo appears as the card scrolls into view

@@ -80,6 +80,15 @@
     return '<div class="rec-card"><ol class="rec-list">' + rows + '</ol></div>';
   }
 
+  // The results render below the form, so on a normal-height window a click can look like nothing happened.
+  // Scroll them into view when they are off-screen (smoothly, unless the user prefers reduced motion).
+  function reveal() {
+    const top = el.result.getBoundingClientRect().top;
+    if (top >= 0 && top < window.innerHeight * 0.6) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
   async function loadLearner(fetcher, askedFor) {
     const token = ++state.token;
     el.result.innerHTML = skeleton();
@@ -222,12 +231,28 @@
     $$('.rec-tab').forEach((b) => b.addEventListener('click', () => go('#' + b.dataset.tab)));
     window.addEventListener('hashchange', route);
 
-    el.form.addEventListener('submit', (e) => {
+    el.form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const id = RecCore.normalizeId(el.input.value);
-      if (id) go('#learner=' + encodeURIComponent(id) + '&k=' + state.k);
+      const raw = el.input.value.trim();
+      if (!raw) {
+        state.token++;
+        el.result.innerHTML = '<div class="rec-empty">Enter a learner ID such as <code>U_10000168</code>, or press <em>Random learner</em>.</div>';
+        reveal();
+        return;
+      }
+      try { await RecCore.init('data/'); } catch (err) { showFatal(err); return; }
+      const pending = loadLearner(() => RecCore.learner(raw), raw);   // always reloads, even for the learner already on screen
+      reveal();                                                        // bring the results into view, since they render below the buttons
+      await pending;
+      reveal();
     });
-    el.random.addEventListener('click', () => loadLearner(() => RecCore.randomLearner()));
+    el.random.addEventListener('click', async () => {
+      try { await RecCore.init('data/'); } catch (err) { showFatal(err); return; }
+      const pending = loadLearner(() => RecCore.randomLearner());
+      reveal();
+      await pending;
+      reveal();
+    });
     el.kSeg.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-k]');
       if (!b) return;
