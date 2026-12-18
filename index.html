@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/recommender.css">
 </head>
 <body>
 
@@ -202,6 +203,21 @@
             signals just means better.
           </p>
 
+          <div class="rec-lite" id="recLite">
+            <div class="rec-lite-head">
+              <span class="rec-lite-title">Try it live</span>
+              <span class="rec-lite-sub">Real output of the trained model &middot; 95,415 learners</span>
+            </div>
+            <form class="rec-lite-form" autocomplete="off">
+              <input type="text" placeholder="Learner ID, e.g. U_10000168" aria-label="Learner ID" spellcheck="false">
+              <button type="submit" class="primary">Recommend</button>
+              <button type="button" data-rl="random">Random learner</button>
+            </form>
+            <div class="rec-lite-out" aria-live="polite">
+              <div class="rec-empty">Recommendations appear here.</div>
+            </div>
+          </div>
+
           <button class="case-toggle" aria-expanded="false" aria-controls="case-mooc">
             <span class="case-toggle-text">View full case study</span>
             <span class="case-toggle-icon">▾</span>
@@ -265,6 +281,7 @@
             <li>scikit-learn</li><li>Flask</li><li>REST API</li>
           </ul>
           <div class="project-links">
+            <a href="recommender/">Try the full demo →</a>
             <a href="https://github.com/rexingzxc-ship-it/CM3070_Final" target="_blank" rel="noopener">GitHub Repo →</a>
           </div>
           <div class="project-gallery">
@@ -728,6 +745,8 @@
   <img src="" alt="" id="lightboxImg">
 </div>
 
+<script src="js/rec-core.js"></script>
+<script src="js/rec-lite.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -441,7 +441,7 @@ a { color: inherit; }
 }
 
 .project.featured .project-body { order: 1; }
-.project.featured .project-media { order: 2; }
+.project.featured .project-media { order: 2; position: sticky; top: 96px; }
 .project.featured.reverse .project-body { order: 2; }
 .project.featured.reverse .project-media { order: 1; }
 
@@ -839,6 +839,7 @@ a { color: inherit; }
   .project.featured .project-media,
   .project.featured.reverse .project-body,
   .project.featured.reverse .project-media { order: initial; }
+  .project.featured .project-media { position: static; }
 
   .nav-links {
     position: absolute;
