@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OtoDecks in your browser | Rex Liau Yang Kuang</title>
+<meta name="description" content="A browser re-implementation of my C++/JUCE two-deck DJ mixer: per-deck speed, bipolar filter and three-band EQ, waveform display and a searchable playlist. Load your own tracks or use the synthesised demo loops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/recommender.css">
+<link rel="stylesheet" href="../css/otodecks.css?v=1">
+</head>
+<body class="rec-page od-page">
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../" class="logo">RLYK</a>
+    <ul class="rec-nav-links">
+      <li><a href="../#projects">&larr; Back to portfolio</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container rec-app od-app">
+
+  <section class="rec-intro">
+    <p class="hero-eyebrow">C++ / JUCE &middot; Web re-implementation</p>
+    <h1>OtoDecks, in your browser</h1>
+    <p class="rec-intro-text">
+      OtoDecks is a two-deck DJ mixer I wrote in C++ with the JUCE framework. A desktop app can&rsquo;t run in a
+      web page, so this is a <strong>re-implementation</strong> of its signal chain with the Web Audio API, using
+      the same ranges, filter types and EQ frequencies as the original. Mix the demo loops, or add your own tracks.
+    </p>
+    <ul class="rec-stats">
+      <li><strong>2</strong><span>decks, each with its own audio chain</span></li>
+      <li><strong>&plusmn;5 kHz</strong><span>bipolar low-/high-pass filter</span></li>
+      <li><strong>3-band</strong><span>EQ at 300 Hz, 3 kHz and 4.5 kHz</span></li>
+      <li><strong>0.1&ndash;3&times;</strong><span>playback speed (pitch follows, like the original)</span></li>
+    </ul>
+  </section>
+
+  <section class="od-block" aria-label="Decks">
+    <div class="od-decks" id="odDecks"></div>
+    <p class="rec-fine">Tip: double-click any slider to reset it, as in the desktop app. Drop audio files onto a deck to load them straight in.</p>
+  </section>
+
+  <section class="od-block od-playlist" id="odPlaylist" aria-label="Playlist">
+    <div class="od-pl-head">
+      <h2>Playlist <small id="odCount"></small></h2>
+      <div class="od-pl-tools">
+        <input type="search" id="odSearch" placeholder="Search tracks&hellip;" aria-label="Search tracks" spellcheck="false">
+        <button type="button" class="od-btn" id="odAdd">Add tracks&hellip;</button>
+        <input type="file" id="odFile" accept="audio/*" multiple hidden>
+      </div>
+    </div>
+    <div class="od-table-wrap">
+      <table class="od-table" id="odTable">
+        <thead><tr><th>Deck 1</th><th>Deck 2</th><th>Track title</th><th class="num">Length</th><th>File</th><th>Delete</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="od-status" id="odStatus" role="status"></p>
+  </section>
+
+  <section class="od-block">
+    <h2>What&rsquo;s inside each deck</h2>
+    <p class="od-lead">The same chain as the C++ <code>DJAudioPlayer</code>, one per deck, summed at the mixer. Each stage is a small, single-purpose audio source, so adding an effect means adding one more link.</p>
+    <ol class="od-chain">
+      <li><strong>Source + volume</strong><span>gain 0&ndash;2</span></li>
+      <li><strong>Resampler</strong><span>speed 0.1&ndash;3&times;</span></li>
+      <li><strong>Bipolar filter</strong><span>&lt; 0 low-pass, &gt; 0 high-pass, 0 bypass</span></li>
+      <li><strong>Low shelf</strong><span>300 Hz</span></li>
+      <li><strong>Mid peak</strong><span>3 kHz</span></li>
+      <li><strong>High shelf</strong><span>4.5 kHz</span></li>
+      <li><strong>Mixer</strong><span>decks summed</span></li>
+    </ol>
+
+    <h2>How faithful is this port?</h2>
+    <ul class="rec-notes">
+      <li><strong>Same parameters.</strong> Volume 0&ndash;2, speed 0.1&ndash;3&times;, filter &minus;5000 to +5000 Hz, and EQ gain factors 0.01&ndash;2 at the same three frequencies, with the same Butterworth Q (1/&radic;2). I checked the filters offline: a 1 kHz low-pass or high-pass is &minus;3 dB at the cutoff with a flat passband, and an EQ factor of 2.0 adds about +6 dB at its band.</li>
+      <li><strong>Not bit-identical.</strong> The browser runs its own biquad filters, not JUCE&rsquo;s IIR code, so the sound is equivalent in design rather than sample-for-sample identical.</li>
+      <li><strong>Not ported:</strong> the desktop app saves your playlist and restores it next launch by re-opening the files by path. A browser can&rsquo;t reopen local files, so the playlist here lasts only for the page visit.</li>
+      <li><strong>Your files stay on your device.</strong> Tracks are decoded locally in your browser; nothing is uploaded. The demo loops are synthesised on the fly, so this page ships no audio files.</li>
+      <li><strong>Source stays private.</strong> This page shows a re-implementation, not the coursework code.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Rex Liau Yang Kuang &middot; BSc Computer Science, University of London &middot; <a href="../">Portfolio</a></p>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>
