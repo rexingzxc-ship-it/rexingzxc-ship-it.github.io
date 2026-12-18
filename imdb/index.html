@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMDb sentiment models, live | Rex Liau Yang Kuang</title>
+<meta name="description" content="Type a movie review and watch three models classify it in your browser: TF-IDF + Naive Bayes, TF-IDF + Logistic Regression and an Embedding + LSTM network, with the words that drove each verdict highlighted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/recommender.css">
+<link rel="stylesheet" href="../css/imdb.css?v=2">
+</head>
+<body class="rec-page im-page">
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../" class="logo">RLYK</a>
+    <ul class="rec-nav-links">
+      <li><a href="../#projects">&larr; Back to portfolio</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container rec-app im-app">
+
+  <section class="rec-intro">
+    <p class="hero-eyebrow">NLP coursework &middot; Python, scikit-learn, Keras</p>
+    <h1>Three sentiment models, live</h1>
+    <p class="rec-intro-text">
+      For my NLP coursework I trained three models to tell positive IMDb reviews from negative ones: two
+      classical models on TF-IDF features and a small LSTM. They are re-trained from the same pipeline and exported to run
+      <strong>in your browser</strong>, so you can type a review and compare their verdicts side by side.
+    </p>
+    <ul class="rec-stats" id="imStats" aria-live="polite">
+      <li><strong>&hellip;</strong><span>loading</span></li>
+    </ul>
+  </section>
+
+  <section class="im-block" aria-label="Try the models">
+    <h2>Try it</h2>
+    <label class="im-label" for="imText">Write or paste a movie review</label>
+    <textarea id="imText" class="im-text" rows="5" spellcheck="false" maxlength="4000" placeholder="e.g. A brilliant, moving film with superb acting. Worth every minute."></textarea>
+    <div class="im-row">
+      <div class="im-examples" id="imExamples" role="group" aria-label="Example reviews"></div>
+      <span class="im-count" id="imCount"></span>
+    </div>
+    <p class="im-status" id="imStatus" role="status">Loading models&hellip;</p>
+
+    <div class="im-models" id="imModels" aria-live="polite"></div>
+
+    <div class="im-explain" id="imExplain" hidden>
+      <div class="im-explain-head">
+        <h3>Why? Words that pushed the verdict</h3>
+        <div class="seg" role="group" aria-label="Which model to explain">
+          <button type="button" data-m="lr" class="on">Logistic Regression</button>
+          <button type="button" data-m="nb">Naive Bayes</button>
+          <button type="button" data-m="lstm">LSTM</button>
+        </div>
+      </div>
+      <div class="im-review" id="imReview" aria-label="Review with word-level highlighting"></div>
+      <div class="im-legend" aria-hidden="true"><span class="neg">pushes negative</span><i></i><span class="pos">pushes positive</span><em>greyed-out words are removed by preprocessing</em></div>
+      <p class="im-warn" id="imWarn" hidden></p>
+      <p class="rec-fine" id="imExplainNote"></p>
+    </div>
+  </section>
+
+  <section class="im-block" aria-label="Results">
+    <h2>How they compared</h2>
+    <p class="im-lead">
+      All three models were scored on the same 9,917 held-out reviews. The table below comes from the models running on this
+      page, retrained with the notebook&rsquo;s exact pipeline and seed.
+    </p>
+    <div class="im-table-wrap"><table class="im-table" id="imTable"></table></div>
+    <div class="im-curve" id="imCurve"></div>
+    <p class="rec-fine" id="imResultNote"></p>
+  </section>
+
+  <section class="im-block" aria-label="About this demo">
+    <h2>What&rsquo;s happening in the browser</h2>
+    <ol class="im-chain">
+      <li><strong>Clean</strong><span>lower-case, strip HTML, keep letters, drop stop-words</span></li>
+      <li><strong>TF-IDF</strong><span>20,000 unigram + bigram features</span></li>
+      <li><strong>NB / LR</strong><span>a dot product with the learned weights</span></li>
+      <li><strong>LSTM</strong><span>embeddings, 64 units, run word by word</span></li>
+    </ol>
+
+    <h2>How faithful is this port?</h2>
+    <ul class="rec-notes" id="imNotes"></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Rex Liau Yang Kuang &middot; BSc Computer Science, University of London &middot; <a href="../">Portfolio</a></p>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=3"></script>
+</body>
+</html>

@@ -390,7 +390,7 @@
             A controlled comparison of two classical models and an LSTM for
             classifying IMDb movie reviews as positive or negative, trained and
             tested on the same split, to answer a practical question: is the extra
-            complexity worth it?
+            complexity worth it? All three run live in your browser.
           </p>
 
           <p class="project-highlight">
@@ -449,6 +449,14 @@
               <div class="case-block">
                 <h4>Limitations &amp; what I'd improve</h4>
                 <p>
+                  My cleaning step also has a real flaw. It removes stop-words, and
+                  NLTK's list includes <em>not</em>, <em>no</em> and <em>nor</em>, so
+                  &ldquo;not good&rdquo; reaches every model as &ldquo;good&rdquo; and a
+                  review like &ldquo;I did not enjoy it&rdquo; can be scored positive.
+                  Keeping negations, or marking the words they flip, is the first fix
+                  I would make.
+                </p>
+                <p>
                   Everything rests on one split, one seed and one fixed configuration
                   per model, with no systematic hyperparameter search, so the
                   1.1-point gap between the linear model and the LSTM is a single-run
@@ -465,6 +473,9 @@
           <ul class="tag-list">
             <li>Python</li><li>scikit-learn</li><li>Keras / TensorFlow</li><li>NLTK</li><li>pandas</li>
           </ul>
+          <div class="project-links">
+            <a href="imdb/">Try the three models live →</a>
+          </div>
         </div>
       </article>
 
