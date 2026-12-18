@@ -383,20 +383,22 @@
         <div class="project-body">
           <div class="project-meta">
             <p class="project-kicker">NLP Coursework</p>
-            <span class="project-duration">~2–3 weeks</span>
+            <span class="project-duration">~1 month</span>
           </div>
           <h3>IMDb Sentiment Analysis — Statistical vs. Deep Learning</h3>
           <p class="case-lede">
-            A controlled comparison of classical ML and deep learning for sentiment
-            classification, on identical data, to answer a practical question: is
-            the extra complexity worth it?
+            A controlled comparison of two classical models and an LSTM for
+            classifying IMDb movie reviews as positive or negative, trained and
+            tested on the same split, to answer a practical question: is the extra
+            complexity worth it?
           </p>
 
           <p class="project-highlight">
             <span class="highlight-label">Key takeaway</span>
-            Quantified exactly where the extra LSTM complexity did and didn't pay
-            off — a transferable judgment call for picking the right tool for a
-            task rather than defaulting to the most complex one.
+            It wasn't. TF-IDF + Logistic Regression reached 90.3% test accuracy,
+            ahead of the LSTM's 89.2% and Naive Bayes's 87.5%, and trained in about
+            2 seconds versus roughly 7 minutes for the LSTM. A strong simple
+            baseline is worth building before reaching for a neural network.
           </p>
 
           <button class="case-toggle" aria-expanded="false" aria-controls="case-imdb">
@@ -408,52 +410,60 @@
               <div class="case-block">
                 <h4>The problem</h4>
                 <p>
-                  It's easy to assume a neural network will beat a simpler statistical
-                  model, but that's not something to take on faith — especially on a
-                  coursework timeline. The real question was whether an LSTM's added
-                  complexity earns a meaningful accuracy gain over TF-IDF-based models
-                  on the same sentiment task.
+                  Sentiment classification is often attacked with ever-larger neural
+                  networks, but it isn't obvious they pay off. The question was
+                  whether an LSTM, which can read word order, beats simple
+                  bag-of-words models on the same task and data once you also count
+                  training time and interpretability.
                 </p>
               </div>
               <div class="case-block">
                 <h4>My approach</h4>
                 <p>
-                  Trained and evaluated three pipelines on the same 50,000-review
-                  IMDb split: TF-IDF + Naive Bayes and TF-IDF + Logistic Regression as
-                  fast, interpretable baselines, and a word-embedding + LSTM model as
-                  the deep learning contender. Preprocessing, the train/test split,
-                  and evaluation metrics were kept identical across all three so the
-                  model was the only variable.
+                  Using the IMDb 50K review dataset (49,582 reviews after removing
+                  duplicates, to avoid train/test leakage), I cleaned the text
+                  (lower-casing, stripping HTML and stop-words) and made one
+                  stratified 80/20 split with a fixed seed. Three models were trained
+                  on it: Multinomial Naive Bayes and Logistic Regression on TF-IDF
+                  features (20,000 unigrams and bigrams), and a Keras LSTM
+                  (100-dimensional learned embeddings, 64 LSTM units, dropout and
+                  early stopping). All three are scored on the same 9,917 held-out
+                  reviews with accuracy, precision, recall and F1, with training time
+                  recorded alongside.
                 </p>
               </div>
               <div class="case-block">
                 <h4>Challenges</h4>
                 <p>
-                  Keeping the comparison genuinely fair was the main constraint — it
-                  would have been easy to tune the LSTM more than the baselines and
-                  call that a win. Review text is also noisy (HTML fragments,
-                  inconsistent length, sarcasm), which affects a bag-of-words model
-                  differently than a sequence model, so preprocessing had to be good
-                  enough not to bias either approach.
+                  Two things nearly hid the LSTM's real performance. Padding reviews
+                  with zeros at the end drowned the signal, so I switched to
+                  pre-padding with masking. And it overfit quickly: training accuracy
+                  climbed from 83% to 94% while validation accuracy fell from 89% to
+                  88%, so early stopping restored the epoch-1 weights. On the other
+                  side, the linear model's weights show exactly why it decides what it
+                  does ("worst", "awful" and "waste" push a review negative;
+                  "excellent", "perfect" and "must see" push it positive), which the
+                  LSTM can't offer.
                 </p>
               </div>
               <div class="case-block">
                 <h4>Limitations &amp; what I'd improve</h4>
                 <p>
-                  The LSTM wasn't hyperparameter-tuned to the degree the baselines'
-                  simplicity makes trivial, so a fairer deep-learning comparison
-                  would include a proper tuning sweep, and ideally a transformer
-                  baseline (e.g. a fine-tuned BERT), which this comparison doesn't
-                  cover. I'd also want to test generalisation on a second,
-                  out-of-domain review dataset rather than just a held-out split of
-                  the same one.
+                  Everything rests on one split, one seed and one fixed configuration
+                  per model, with no systematic hyperparameter search, so the
+                  1.1-point gap between the linear model and the LSTM is a single-run
+                  result, not a significance-tested one. The LSTM also learned its
+                  embeddings from scratch. The next steps in my notes are pre-trained
+                  embeddings (GloVe or Word2Vec), a bidirectional LSTM with attention,
+                  and a fine-tuned BERT, which is usually reported above 94% on this
+                  dataset.
                 </p>
               </div>
             </div>
           </div>
 
           <ul class="tag-list">
-            <li>Python</li><li>scikit-learn</li><li>Keras / TensorFlow</li><li>pandas</li>
+            <li>Python</li><li>scikit-learn</li><li>Keras / TensorFlow</li><li>NLTK</li><li>pandas</li>
           </ul>
         </div>
       </article>
