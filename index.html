@@ -47,7 +47,8 @@
       <p class="hero-tagline">
         I build machine learning systems and software that turn messy real-world data
         into things people can actually use — from a hybrid deep-learning course
-        recommender to creatures that evolve to climb mountains.
+        recommender to a genetic-algorithm experiment that taught me to audit
+        my own fitness function.
       </p>
       <p class="hero-availability">
         <span class="availability-dot"></span>
@@ -87,9 +88,10 @@
           behind them — not just "it runs," but "here's the metric, here's the
           baseline, here's why it's better." That's shown up as a hybrid
           recommender system benchmarked against three baselines with statistical
-          significance testing, a genetic algorithm compared across population
-          sizes and encoding schemes, and an NLP model measured head-to-head
-          against classical machine learning on the same data split.
+          significance testing, an NLP model measured head-to-head against
+          classical machine learning on the same data split, and — in a genetic
+          algorithm project — catching my own fitness function being gamed when
+          I replayed the results.
         </p>
         <p class="about-text">
           Outside of ML, I've written C++ audio software with JUCE, built small
@@ -281,19 +283,23 @@
             <p class="project-kicker">Featured · AI Coursework</p>
             <span class="project-duration">One module · ~4–6 weeks</span>
           </div>
-          <h3>Mountain-Climbing Genetic Algorithm</h3>
+          <h3>Genetic Algorithm for Evolving Simulated Creatures</h3>
           <p class="case-lede">
-            A genetic algorithm that evolves physically simulated creatures —
-            bodies, limbs, and motor patterns — to climb a procedurally generated
-            mountain, with no hand-designed control at all.
+            A genetic algorithm that evolves simulated creatures — genome-encoded
+            bodies, limbs and motor patterns — in a PyBullet physics simulation,
+            scored on how high they get on a mountain. I ran controlled experiments
+            across population size, gene count, mutation rate and encoding scheme,
+            then replayed the final creatures and found the GA had exploited a flaw
+            in my setup instead of learning to climb.
           </p>
 
           <p class="project-highlight">
             <span class="highlight-label">Key takeaway</span>
-            Structure and motor parameters don't contribute equally — the encoding
-            experiments showed which one actually dominates climbing performance,
-            the kind of result that only shows up when you test the assumption
-            instead of running the default setup once.
+            11 of the 13 final creatures are flung out of the arena within about a
+            second by a spawn bug (they start inside the mountain mesh) and still
+            score a perfect 100. A rising fitness curve isn't evidence of the
+            behaviour you wanted — you have to replay what the optimiser actually
+            did.
           </p>
 
           <button class="case-toggle" aria-expanded="false" aria-controls="case-ga">
@@ -305,65 +311,66 @@
               <div class="case-block">
                 <h4>The problem</h4>
                 <p>
-                  Getting a simulated body to climb requires coordinated limb
-                  movement discovered from scratch — there's no gradient to follow,
-                  just a fitness score at the end of a run. It's unclear up front
-                  whether population size, mutation rate, or how the genome is
-                  encoded actually matters, or whether any reasonable setup converges
-                  to the same place.
+                  Evolve creatures that can get themselves up a mountain with no
+                  hand-designed controller, and work out which GA settings matter:
+                  population size, mutation rate, number of genes, and whether
+                  evolving body structure, motor patterns, or both works best.
                 </p>
               </div>
               <div class="case-block">
                 <h4>My approach</h4>
                 <p>
-                  Creatures are genome-encoded (body plan, limb structure, motor
-                  parameters) and evaluated inside a <strong>PyBullet</strong>
-                  physics simulation against a mountain generated with Perlin noise,
-                  so every run faces a comparable but non-trivial surface. Fitness
-                  rewards both peak height reached and time spent stable near that
-                  height, to avoid rewarding a lucky bounce. Ran controlled
-                  experiments sweeping population size, gene count, mutation rate,
-                  and three encoding schemes (structure only, motors only, or both).
+                  Each creature is genome-encoded (body plan, limb structure, motor
+                  parameters) and simulated for 10 seconds at 240&nbsp;Hz in
+                  <strong>PyBullet</strong> on a Gaussian-pyramid mountain inside a
+                  20&times;20 arena. Fitness is the maximum height the creature's base
+                  reaches, normalised by the mountain's peak, with a penalty for
+                  flying far above it. I ran each configuration two or three times
+                  for roughly 30&ndash;50 generations and compared fitness curves
+                  across population size, gene count, mutation rate and three
+                  encoding schemes.
                 </p>
               </div>
               <div class="case-block">
                 <h4>Challenges</h4>
                 <p>
-                  Sparse, delayed reward is the core difficulty — a creature only
-                  finds out if a body plan works after a full simulated climb, so bad
-                  structural mutations are expensive to discover. Isolating which
-                  knob actually drove performance meant holding every other variable
-                  fixed across dozens of multi-hour simulation runs, with a
-                  consistent mountain generator so results were comparable rather
-                  than each run facing different terrain.
+                  The hard part was evaluation, not evolution. Fitness hit the
+                  ceiling almost immediately: in 11 of 13 experiments the best
+                  creature of the random generation&nbsp;0 population already scored
+                  over 90 out of 100, which should have been a warning. Replaying the
+                  final creatures with the original simulation code showed why. They
+                  spawn at (0,&nbsp;0,&nbsp;0.5), but the mountain's surface at that
+                  point is 4.0 units high, so they start inside the mesh and are
+                  launched out of the arena &mdash; roughly 40&ndash;60 units away
+                  &mdash; within 0.2&ndash;1.2 seconds. The peak height reached
+                  during that launch sits just under the flying-penalty cutoff, so it
+                  scores 100. In the creatures I traced from a spawn outside the
+                  mountain there is no ejection, but they still don't climb: they pop
+                  upward in the first half-second and then sit still.
                 </p>
               </div>
               <div class="case-block">
                 <h4>Limitations &amp; what I'd improve</h4>
                 <p>
-                  Each configuration was only run once, so the results show what
-                  happened, not how much was random seed variance — a proper study
-                  would run every configuration across multiple seeds. The terrain
-                  is also one procedurally generated family; I don't know if the
-                  same conclusions hold on a genuinely different landscape. With
-                  more compute and time, I'd add multi-seed runs for statistical
-                  confidence and test transfer to other terrain types.
+                  Because fitness rewards peak base height, anything that throws the
+                  creature upward scores as well as real climbing, so the comparisons
+                  between experiments (population size, mutation rate, encoding)
+                  can't be trusted as evidence about climbing. To fix it I'd spawn
+                  creatures outside the mesh, reward sustained progress up the slope
+                  rather than a single peak, penalise leaving the arena, and replay
+                  the evolved behaviour as part of every experiment rather than only
+                  at the end.
                 </p>
               </div>
             </div>
           </div>
 
           <ul class="tag-list">
-            <li>Python</li><li>PyBullet</li><li>NumPy</li><li>Procedural Generation</li>
+            <li>Python</li><li>PyBullet</li><li>NumPy</li><li>Evolutionary Algorithms</li>
           </ul>
-          <div class="project-gallery">
-            <img src="assets/ga/height_evolution.png" alt="Height evolution across generations" loading="lazy">
-            <img src="assets/ga/population_comparison.png" alt="Population size comparison chart" loading="lazy">
-            <img src="assets/ga/encoding_comparison.png" alt="Encoding scheme comparison chart" loading="lazy">
-          </div>
         </div>
         <div class="project-media">
-          <img src="assets/ga/fitness_evolution.png" alt="Fitness evolution over generations graph" loading="lazy">
+          <img src="assets/ga/fitness_evolution.png" alt="Fitness evolution over generations: the best creature is already near the maximum score" loading="lazy">
         </div>
       </article>
 
