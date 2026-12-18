@@ -342,11 +342,12 @@
                   spawn at (0,&nbsp;0,&nbsp;0.5), but the mountain's surface at that
                   point is 4.0 units high, so they start inside the mesh and are
                   launched out of the arena &mdash; roughly 40&ndash;60 units away
-                  &mdash; within 0.2&ndash;1.2 seconds. The peak height reached
+                  &mdash; within 0.2&ndash;1.1 seconds. The peak height reached
                   during that launch sits just under the flying-penalty cutoff, so it
-                  scores 100. In the creatures I traced from a spawn outside the
-                  mountain there is no ejection, but they still don't climb: they pop
-                  upward in the first half-second and then sit still.
+                  scores 100. Spawned outside the mountain there is no ejection, but
+                  they still don't climb: the four that still score 100 jump within
+                  the first second and stay low, and none finish the run on the
+                  mountain.
                 </p>
               </div>
               <div class="case-block">
@@ -368,6 +369,9 @@
           <ul class="tag-list">
             <li>Python</li><li>PyBullet</li><li>NumPy</li><li>Evolutionary Algorithms</li>
           </ul>
+          <div class="project-links">
+            <a href="ga/">Watch the 3D replay →</a>
+          </div>
         </div>
         <div class="project-media">
           <img src="assets/ga/fitness_evolution.png" alt="Fitness evolution over generations: the best creature is already near the maximum score" loading="lazy">

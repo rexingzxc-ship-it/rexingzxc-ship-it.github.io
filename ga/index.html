@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What my genetic algorithm actually learned | Rex Liau Yang Kuang</title>
+<meta name="description" content="Interactive case study: I evolved simulated creatures to climb a mountain, replayed the winners, and found they were exploiting a physics bug. Watch all 13 final creatures in 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/recommender.css">
+<link rel="stylesheet" href="../css/ga.css?v=2">
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/" } }
+</script>
+</head>
+<body class="rec-page ga-page">
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../" class="logo">RLYK</a>
+    <ul class="rec-nav-links">
+      <li><a href="../#projects">&larr; Back to portfolio</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container rec-app ga-app">
+
+  <section class="rec-intro">
+    <p class="hero-eyebrow">AI coursework &middot; Case study</p>
+    <h1>What my genetic algorithm actually learned</h1>
+    <p class="rec-intro-text">
+      I evolved simulated creatures to climb a mountain, and the fitness curves looked great. Then I replayed the
+      winners. This page lets you watch all 13 of them, as they were evolved and with a control I added afterwards,
+      and see how the loophole works.
+    </p>
+    <ul class="rec-stats">
+      <li><strong id="stScore">12 / 13</strong><span>final creatures scored a perfect 100</span></li>
+      <li><strong id="stLeft">11 / 13</strong><span>were launched out of the arena</span></li>
+      <li><strong id="stBand">5.1&ndash;5.9</strong><span>peak height of the perfect scorers: just under the 6.0 flying penalty</span></li>
+      <li><strong id="stCtl">0 / 13</strong><span>ended the control run up the slope (&gt;1.5 above the floor)</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== 3D VIEWER ===================== -->
+  <section class="ga-viewer" aria-label="3D replay of an evolved creature">
+    <div class="ga-stage">
+      <canvas id="gaCanvas" aria-label="3D view of the creature in the arena"></canvas>
+      <div class="ga-hud" id="gaHud" aria-live="off">
+        <span class="ga-hud-badge" id="gaStatus">Ready</span>
+      </div>
+      <div class="ga-fallback" id="gaFallback" hidden>
+        <strong>3D view unavailable</strong>
+        <p>Your browser couldn&rsquo;t start WebGL. The height plot and table below show the same recordings.</p>
+      </div>
+      <div class="ga-loading" id="gaLoading">Loading scene&hellip;</div>
+    </div>
+
+    <aside class="ga-panel">
+      <label class="rec-field">
+        <span>Creature</span>
+        <select id="gaExp"></select>
+      </label>
+
+      <div class="rec-field">
+        <span>Spawn</span>
+        <div class="seg ga-seg-wide" id="gaMode" role="group" aria-label="Spawn position">
+          <button type="button" data-mode="evolved" class="on">As evolved</button>
+          <button type="button" data-mode="foot">Control: outside mountain</button>
+        </div>
+      </div>
+
+      <div class="ga-transport">
+        <button type="button" class="btn btn-primary" id="gaPlay">Pause</button>
+        <button type="button" class="btn btn-ghost" id="gaRestart">Restart</button>
+      </div>
+      <input type="range" id="gaScrub" min="0" max="1" step="1" value="0" aria-label="Playback position">
+
+      <div class="ga-row">
+        <div class="rec-field">
+          <span>Speed</span>
+          <div class="seg" id="gaSpeed" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="0.1">0.1&times;</button>
+            <button type="button" data-speed="0.25">0.25&times;</button>
+            <button type="button" data-speed="0.5" class="on">0.5&times;</button>
+            <button type="button" data-speed="1">1&times;</button>
+          </div>
+        </div>
+        <div class="rec-field">
+          <span>Camera</span>
+          <div class="seg" id="gaCam" role="group" aria-label="Camera mode">
+            <button type="button" data-cam="orbit" class="on">Orbit</button>
+            <button type="button" data-cam="follow">Follow</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="ga-check"><input type="checkbox" id="gaXray" checked> See through the mountain</label>
+
+      <dl class="ga-readout">
+        <div><dt>Time</dt><dd id="roT">0.00 s</dd></div>
+        <div><dt>Base height above ground</dt><dd id="roH">&ndash;</dd></div>
+        <div><dt>Peak so far</dt><dd id="roP">&ndash;</dd></div>
+        <div><dt>Final fitness (0&ndash;100)</dt><dd id="roF">&ndash;</dd></div>
+      </dl>
+      <p class="ga-caption" id="gaCaption"></p>
+    </aside>
+  </section>
+
+  <!-- ===================== HEIGHT PLOT ===================== -->
+  <section class="ga-block">
+    <h2>Why it scores 100</h2>
+    <p class="ga-lead">
+      Fitness was the highest point the creature&rsquo;s base ever reached, measured from the mountain&rsquo;s foot.
+      Reaching 5.0 (the summit) scores 100, and anything above 6.0 triggers a &ldquo;flying&rdquo; penalty. So the
+      scoring has a sweet spot, shaded below, and a launch that peaks inside it is indistinguishable from a climb.
+    </p>
+    <div class="rec-card ga-plot-card">
+      <canvas id="gaPlot" aria-label="Height of the creature over time"></canvas>
+      <p class="rec-fine" id="gaPlotNote"></p>
+    </div>
+  </section>
+
+  <!-- ===================== TABLE ===================== -->
+  <section class="ga-block">
+    <h2>All 13 final creatures</h2>
+    <p class="ga-lead">Each row is the best creature from one experiment, replayed with my original simulation code. Press <em>Watch</em> to load it above.</p>
+    <div class="ga-table-wrap">
+      <table class="ga-table" id="gaTable">
+        <thead>
+          <tr><th rowspan="2">Experiment</th><th colspan="3" class="grp">As evolved (spawn inside the mountain)</th><th colspan="3" class="grp">Control (spawn outside)</th><th rowspan="2"></th></tr>
+          <tr><th>Score</th><th>Peak</th><th>What happened</th><th>Score</th><th>Peak</th><th>Ended at</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="rec-fine">Peak = highest base position above the mountain&rsquo;s foot; &ldquo;ended at&rdquo; = height above the floor after 10 s.</p>
+  </section>
+
+  <!-- ===================== FITNESS CURVES ===================== -->
+  <section class="ga-block">
+    <h2>The fitness curves that fooled me</h2>
+    <p class="ga-lead">
+      Every experiment shows fitness &ldquo;improving&rdquo;&hellip; but look at generation 0: the best creature of a
+      <em>random</em> population was already at or near the maximum in 11 of 13 experiments. There was almost nothing
+      left to evolve, which is the warning sign I missed.
+    </p>
+    <div class="rec-search">
+      <label class="rec-field">
+        <span>Compare</span>
+        <select id="gaChartGroup"></select>
+      </label>
+    </div>
+    <div class="rec-card ga-chart-card">
+      <div id="gaChart"></div>
+      <ul class="ga-legend" id="gaLegend"></ul>
+      <p class="rec-fine">Solid = best creature per generation, dashed = population mean. Data from my original experiment logs.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LESSONS ===================== -->
+  <section class="ga-block">
+    <h2>How I caught it, and what I&rsquo;d change</h2>
+    <ol class="rec-steps ga-steps">
+      <li><span class="rec-step-n">1</span><div>
+        <h3>The warning signs</h3>
+        <p>Fitness saturated almost immediately, and a peak height of 38 was logged for a mountain that is 5 units tall. Neither is possible if creatures are climbing.</p>
+      </div></li>
+      <li><span class="rec-step-n">2</span><div>
+        <h3>Replaying the winners</h3>
+        <p>I re-ran each final creature through the original simulation code and traced its position. They spawn at (0, 0, 0.5), but the mountain&rsquo;s surface at that point is 4.0 high, so every creature starts <strong>inside the mesh</strong> and is thrown out of it.</p>
+      </div></li>
+      <li><span class="rec-step-n">3</span><div>
+        <h3>A control run</h3>
+        <p>Spawning them outside the mountain removes the ejection, but they still don&rsquo;t climb. The four that still score 100 jump within the first second (peaks at 0.6&ndash;0.8 s) and stay low; 10 of 13 are almost motionless over the final 3 seconds; and none finish the run on the mountain.</p>
+      </div></li>
+      <li><span class="rec-step-n">4</span><div>
+        <h3>What I&rsquo;d change</h3>
+        <p>Spawn creatures outside the mesh; reward sustained progress up the slope rather than a single peak; penalise leaving the arena; and replay the evolved behaviour as part of every experiment, not only at the end. The comparisons between population sizes, mutation rates and encodings should not be trusted until that is done.</p>
+      </div></li>
+    </ol>
+
+    <h2>About this page</h2>
+    <ul class="rec-notes">
+      <li><strong>Real recordings.</strong> Each replay is the original PyBullet simulation run unchanged, with every link&rsquo;s pose recorded at 30 fps and replayed here with three.js. Nothing is re-simulated in your browser.</li>
+      <li><strong>The control run is mine.</strong> &ldquo;Control: outside mountain&rdquo; spawns the same creature at (&minus;6.5, 0, 0.5), which the original experiments never did. It shows what each genome does when it can&rsquo;t cheat by ejection.</li>
+      <li><strong>Code stays private.</strong> This page publishes results and recordings only, not the coursework source or the university starter code.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Rex Liau Yang Kuang &middot; BSc Computer Science, University of London &middot; <a href="../">Portfolio</a></p>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=3"></script>
+</body>
+</html>
